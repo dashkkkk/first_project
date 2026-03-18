@@ -1,0 +1,27 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<h1>Мои сокурсники</h1>
+
+<div class="page-nav">
+    <a href="#">↑ К началу</a>
+</div>
+
+{% for classmate in classmates %}
+<div class="person-card">
+    <img src="{{ classmate.photo }}" alt="Фото">
+    <div>
+        <h3>{{ classmate.fio }}</h3>
+        <p class="contact-info">✉️ {{ classmate.email }}</p>
+        <p class="contact-info">📞 {{ classmate.phone }}</p>
+    </div>
+</div>
+{% endfor %}
+
+<h3>Наши проекты:</h3>
+<ol>
+    <li>Исследование сообществ</li>
+    <li>Хакатон</li>
+    <li>Конференция</li>
+</ol>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<h1>{{ program.name }}</h1>
+
+<div class="page-nav">
+    <a href="#desc">Описание</a>
+    <a href="#managers">Руководство</a>
+    <a href="#requirements">Требования</a>
+    <a href="#">↑ К началу</a>
+</div>
+
+<section id="desc">
+    <h2>Описание</h2>
+    <p>{{ program.description }}</p>
+    <ul>
+        <li>Междисциплинарность</li>
+        <li>Проектное обучение</li>
+        <li>Цифровые методы</li>
+    </ul>
+</section>
+
+<section id="managers">
+    <h2>Руководство</h2>
+    <div class="person-card">
+        <img src="{{ program.head.photo }}" alt="Руководитель">
+        <div>
+            <h3>{{ program.head.fio }}</h3>
+            <p class="contact-info">✉️ {{ program.head.email }}</p>
+            <p><em>Руководитель</em></p>
+        </div>
+    </div>
+    <div class="person-card">
+        <img src="{{ program.manager.photo }}" alt="Менеджер">
+        <div>
+            <h3>{{ program.manager.fio }}</h3>
+            <p class="contact-info">✉️ {{ program.manager.email }}</p>
+            <p><em>Менеджер</em></p>
+        </div>
+    </div>
+</section>
+
+<section id="requirements">
+    <h2>Требования</h2>
+    <ul>
+        <li>Общенаучный цикл
+            <ul>
+                <li>Философия</li>
+                <li>Иностранный язык</li>
+            </ul>
+        </li>
+        <li>Профессиональный цикл
+            <ul>
+                <li>Социология</li>
+                <li>Информатика</li>
+            </ul>
+        </li>
+    </ul>
+    <ol>
+        <li>Курсовые работы</li>
+        <li>Экзамены</li>
+        <li>Защита ВКР</li>
+    </ol>
+</section>
+{% endblock %}

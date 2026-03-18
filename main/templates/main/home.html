@@ -1,0 +1,23 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<h1>Я и моя образовательная программа</h1>
+
+<div class="page-nav">
+    <a href="#myself">О себе</a>
+    <a href="#">↑ К началу</a>
+</div>
+
+<section id="myself">
+    <h2>О себе</h2>
+    <div class="person-card">
+        <img src="{{ myself.photo }}" alt="Фото">
+        <div>
+            <h3>{{ myself.fio }}</h3>
+            <p class="contact-info">✉️ {{ myself.email }}</p>
+            <p class="contact-info">📞 {{ myself.phone }}</p>
+        </div>
+    </div>
+    <p><small>Фото иллюстративное</small></p>
+</section>
+{% endblock %}
